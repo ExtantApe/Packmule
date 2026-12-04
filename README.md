@@ -51,6 +51,16 @@ packs:
 
 Packmule then checks the pack at the local address, sending the token from the file in an `X-Pack-Check-Token` header. Players still get `url`. Packmule refuses the config if `local-prefix` isn't on this machine (127.0.0.1, ::1 or localhost) or `public-prefix` isn't the start of `url`. It refuses the check if the token file is a link, belongs to another user, can be read by anyone else (it must be mode 600), or doesn't hold 64 hex characters. A token request never follows a redirect, and the token is never logged. `/packmule pack set` keeps the block when the new address is still under `public-prefix`. Your web server should strip `X-Pack-Check-Token` from outside requests.
 
+## Works with
+
+**Requires**
+
+Requires nothing else.
+
+**Required by**
+
+Nothing requires it.
+
 ## Install
 
 1. Put `Packmule-<version>.jar` in `plugins/` and start the server once.
