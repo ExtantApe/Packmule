@@ -48,6 +48,7 @@ tasks.jar {
     archiveBaseName.set("Packmule")
     archiveClassifier.set("plain")
     from("LICENSE")
+    from("NOTICE")
 }
 
 // Signalbox, for the format-1 commands tools such as Leaf Juice use, goes inside the jar, relocated, so it can never
@@ -56,6 +57,7 @@ tasks.shadowJar {
     archiveBaseName.set("Packmule")
     archiveClassifier.set("")
     from("LICENSE")
+    from("NOTICE")
     relocate("com.extantape.signalbox", "com.extantape.packmule.libs.signalbox")
 }
 tasks.build { dependsOn(tasks.shadowJar) }
