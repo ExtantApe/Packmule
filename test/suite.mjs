@@ -133,7 +133,7 @@ a.chat.length = 0
 await mvtp(a, 'delta')
 check('a world with dead links gets only its live pack', await settled(a, [['one', one.sha1]]), showStack(a))
 check('and admins are warned, naming the world and the pack', await s.waitLog(/World 'delta' isn't getting pack 'd404'/, 3000, mark))
-const unavailableNotes = () => a.chat.filter(l => /isn't available right now/.test(l)).length
+const unavailableNotes = () => a.chat.filter(l => /Part of the pack is missing/.test(l)).length
 check('the player is told once for the world, however many packs are down, without internal names', await until(() => unavailableNotes() === 1, 3000) && !a.chat.some(l => /d404|dslow|dhash|dbad/.test(l)), a.chat.join(' | '))
 await mvtp(a, 'world'); await mvtp(a, 'delta'); await settled(a, [['one', one.sha1]])
 check('and not again on the next visit', unavailableNotes() === 1, String(unavailableNotes()))
@@ -229,7 +229,7 @@ check('and is kicked after the timeout, with a clear message', e.ended && /promp
 const f = await newBot('Fir', { mode: 'fail', only: PACK_IDS }) // BlueMapMini kicks on its own failed downloads
 await sleep(9000)
 check('a bot whose downloads fail is retried, then let in', !f.ended && f.since(0, 'add').filter(x => x.uuid === ID.one).length === 3, `${f.since(0, 'add').filter(x => x.uuid === ID.one).length} sends, ended ${f.ended}, ${f.kicked}`)
-check('and is told, once, that the pack couldn\'t be downloaded', f.chat.filter(l => /couldn't be downloaded/.test(l)).length === 1, f.chat.join(' | '))
+check('and is told, once, that the pack couldn\'t be downloaded', f.chat.filter(l => /Resource pack didn't download/.test(l)).length === 1, f.chat.join(' | '))
 const d2 = await newBot('Dogwood')
 check('a kicked player rejoining is treated fresh', await settled(d2, [['one', one.sha1]]) && !d2.ended, showStack(d2))
 const st = (await s.ask('packmule status Elm', 600)).join(' ')

@@ -67,10 +67,8 @@ public record PackmuleConfig(
                         + "choose Edit, and set Server Resource Packs to Prompt or Enabled.</gray>",
                 "<b>The resource pack prompt timed out.</b><newline><newline>"
                         + "It wasn't answered within <seconds> seconds. Rejoin and choose <b>Proceed</b> when asked.",
-                "<yellow>This world's resource pack couldn't be downloaded, so some things may look different. "
-                        + "Rejoin to try again.</yellow>",
-                "<yellow>Part of this world's resource pack isn't available right now, so some things may look different. "
-                        + "Staff have been told.</yellow>");
+                "<yellow>Resource pack didn't download. Rejoin to retry.</yellow>",
+                "<yellow>Part of the pack is missing. Staff were told.</yellow>");
     }
 
     public record Result(PackmuleConfig config, List<String> errors) {

@@ -57,9 +57,9 @@ messages:
   # Kick screen when the prompt isn't answered. <seconds> is answer-timeout-seconds.
   no-answer: "<b>The resource pack prompt timed out.</b><newline><newline>It wasn't answered within <seconds> seconds. Rejoin and choose <b>Proceed</b> when asked."
   # In chat, once, when a download still fails after its retries. The player stays.
-  download-failed: "<yellow>This world's resource pack couldn't be downloaded, so some things may look different. Rejoin to try again.</yellow>"
+  download-failed: "<yellow>Resource pack didn't download. Rejoin to retry.</yellow>"
   # In chat, once, when a pack for this world has a dead link. Admins get the details.
-  unavailable: "<yellow>Part of this world's resource pack isn't available right now, so some things may look different. Staff have been told.</yellow>"
+  unavailable: "<yellow>Part of the pack is missing. Staff were told.</yellow>"
 
 # A client that doesn't answer the prompt in this many seconds is kicked.
 answer-timeout-seconds: 60
